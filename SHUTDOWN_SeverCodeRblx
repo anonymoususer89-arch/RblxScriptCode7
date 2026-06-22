@@ -1,0 +1,21 @@
+local Players = game:GetService("Players")
+
+-- The reason players will see when kicked
+local SHUTDOWN_MESSAGE = "The server is shutting down due to MAHORAGA"
+
+-- Function to shut down the current server
+local function shutdownServer()
+	-- Prevent new players from joining while the shutdown is happening
+	Players.PlayerAdded:Connect(function(player)
+		player:Kick(SHUTDOWN_MESSAGE)
+	end)
+	
+	-- Kick all currently connected players
+	for _, player in pairs(Players:GetPlayers()) do
+		player:Kick(SHUTDOWN_MESSAGE)
+	end
+end
+
+-- Example of triggering the shutdown immediately
+wait(5) -- Optional: wait 5 seconds before initiating
+shutdownServer()
